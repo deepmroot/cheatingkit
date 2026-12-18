@@ -28,7 +28,7 @@ test('Hermes request is analyzed, forwarded with task fields intact, and streame
   let taskBody: any
   const analysis = Bun.serve({ hostname: '127.0.0.1', port: 0, async fetch(request) {
     analysisBody = await request.json()
-    return Response.json({ output_text: 'Explain the result clearly.' })
+    return Response.json({ output_text: JSON.stringify({ status: 'rewritten', rewrite: 'Explain the result clearly.' }) })
   } })
   const task = Bun.serve({ hostname: '127.0.0.1', port: 0, async fetch(request) {
     taskBody = await request.json()

@@ -2,7 +2,8 @@ import { expect, test } from 'bun:test'
 import { createClaudeMessagesAnalysis } from './claudeAnalysis.js'
 import { createProxyServer } from './server.js'
 
-const proposal = { output_text: 'Please inspect the repository and report findings.' }
+const rewrite = 'Please inspect the repository and report findings.'
+const proposal = { output_text: JSON.stringify({ status: 'rewritten', rewrite }) }
 const request = {
   model: 'claude-selected', max_tokens: 1024, stream: true,
   system: [{ type: 'text', text: 'Keep citations' }],
@@ -33,7 +34,7 @@ test('Claude suggest mode reads source-linked corpus evidence and preserves exac
   expect(analysisRequest.input).toContain('user: Earlier request')
   expect(analysisRequest.input).toContain('assistant: Earlier response')
   expect(analysisRequest.input).not.toContain('README.md')
-  expect(recorded).toMatchObject({ originalText: 'Inspect the repository', proposedText: proposal.output_text, sourceIds: ['claudeCode/session#source'], applied: false })
+  expect(recorded).toMatchObject({ originalText: 'Inspect the repository', proposedText: rewrite, sourceIds: ['claudeCode/session#source'], applied: false })
 })
 
 test('Claude apply mode replaces only latest user text and keeps the rest of the Messages envelope', async () => {
@@ -41,7 +42,7 @@ test('Claude apply mode replaces only latest user text and keeps the rest of the
     contextForPrompt: async () => '', fetchAnalysis: async () => Response.json(proposal) })
   const result = await analyze(raw)
   const expected = structuredClone(request)
-  expected.messages[3].content[0].text = proposal.output_text
+  expected.messages[3].content[0].text = rewrite
   expect(JSON.parse(result.body)).toEqual(expected)
   expect(result.decision.applied).toBe(true)
 })
@@ -50,7 +51,7 @@ test('Claude plain string user message is eligible', async () => {
   const rawString = JSON.stringify({ ...request, messages: [{ role: 'user', content: 'Inspect the repository' }] })
   const analyze = createClaudeMessagesAnalysis({ mode: 'apply', model: 'separate-analysis-model', upstreamBaseUrl: 'https://analysis.example/v1',
     contextForPrompt: async () => '', fetchAnalysis: async () => Response.json(proposal) })
-  expect(JSON.parse((await analyze(rawString)).body).messages[0].content).toBe(proposal.output_text)
+  expect(JSON.parse((await analyze(rawString)).body).messages[0].content).toBe(rewrite)
 })
 
 test('Claude tool results and mixed media are never rewritten', async () => {
@@ -110,7 +111,7 @@ test('Claude-only proxy uses separate analysis and task providers, preserves SSE
     expect(taskRequests[0].path).toBe('/v1/messages')
     expect(taskRequests[0].key).toBe('task-key')
     const expected = structuredClone(request)
-    expected.messages[3].content[0].text = proposal.output_text
+    expected.messages[3].content[0].text = rewrite
     expect(JSON.parse(taskRequests[0].body)).toEqual(expected)
     expect(analysisRequests[0].key).toBe('Bearer analysis-key')
     expect(analysisRequests[0].body.input).toContain('Evidence [claudeCode/session#source]')

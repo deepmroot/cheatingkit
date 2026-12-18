@@ -6,7 +6,7 @@ test('Hermes analysis changes only latest plain user text in apply mode', async 
   let analysisInput = ''
   const analyze = createHermesAnalysis({ mode: 'apply', model: 'analysis-model', upstreamBaseUrl: 'https://analysis.example/v1', proxyPort: 4178,
     contextForPrompt: async () => 'Local evidence', onDecision: (decision: unknown) => decisions.push(decision),
-    fetchAnalysis: async (_url: unknown, init: RequestInit) => { analysisInput = JSON.parse(init.body as string).input; return Response.json({ output_text: 'Please explain the result clearly.' }) },
+    fetchAnalysis: async (_url: unknown, init: RequestInit) => { analysisInput = JSON.parse(init.body as string).input; return Response.json({ output_text: JSON.stringify({ status: 'rewritten', rewrite: 'Please explain the result clearly.' }) }) },
   })
   const original = { model: 'provider-model', messages: [{ role: 'system', content: 'Rules' }, { role: 'user', content: 'Earlier request' }, { role: 'assistant', content: 'Earlier answer' }, { role: 'tool', content: 'Secret tool output' }, { role: 'user', content: 'Explain result' }], tools: [{ type: 'function', function: { name: 'work' } }], stream: true }
   const result = await analyze(JSON.stringify(original))

@@ -10,7 +10,7 @@ const input = { model: 'task-model', input: [
   { role: 'user', content: [{ type: 'input_text', text: 'Latest task' }] },
 ], tools: [{ type: 'function', name: 'read_file' }], stream: true, previous_response_id: 'resp_previous' }
 const raw = JSON.stringify(input)
-const proposal = { output: [{ content: [{ type: 'output_text', text: 'Clearer latest task' }] }] }
+const proposal = { output: [{ content: [{ type: 'output_text', text: JSON.stringify({ status: 'rewritten', rewrite: 'Clearer latest task' }) }] }] }
 
 test('suggest mode sends corpus evidence to separate analysis model and forwards original bytes', async () => {
   let seen: any
@@ -36,7 +36,7 @@ test('Chat Completions analysis supports Agnes while preserving the task request
     contextForPrompt: async () => 'Source [codex/session#message]: relevant history',
     fetchAnalysis: async (target: URL, init: RequestInit) => {
       seen = { target: String(target), auth: new Headers(init.headers).get('authorization'), body: JSON.parse(init.body as string) }
-      return Response.json({ choices: [{ message: { role: 'assistant', content: 'Clearer latest task' } }] })
+      return Response.json({ choices: [{ message: { role: 'assistant', content: JSON.stringify({ status: 'rewritten', rewrite: 'Clearer latest task' }) } }] })
     },
   })
   const result = await analyze(raw)
