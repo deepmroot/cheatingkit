@@ -29,6 +29,7 @@
     "effect": "^4.1.5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "ts-morph": "^28.0.0",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
@@ -38,7 +39,6 @@
     "lefthook": "^2.2.2",
     "remark-gfm": "^4.0.1",
     "tailwindcss": "^4.1.0",
-    "ts-morph": "^28.0.0",
     "vite": "^7.0.0"
   }
 }

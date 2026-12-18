@@ -5,6 +5,7 @@
 ## Install and use
 
 - [Getting started](https://cheatingkit.com/docs/getting-started): Install the published CLI from cheatingkit.com, set up a local session index, and inspect it.
+- [Security scan](https://cheatingkit.com/docs/scan): Check a repository you own for secrets, risky code, and known dependency holes before release.
 - [Releases and installation](https://cheatingkit.com/docs/releases): Stable and nightly tracks, exact version pins, GitHub Releases, and updates.
 - [npm package](https://www.npmjs.com/package/cheatingkit): Published `cheatingkit` package exposing the `ck` command.
 

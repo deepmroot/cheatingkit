@@ -1,6 +1,7 @@
 import Intro from './content/intro.mdx'
 import GettingStarted from './content/getting-started.mdx'
 import Releases from './content/releases.mdx'
+import Scan from './content/scan.mdx'
 import Gate from './content/gate.mdx'
 import CodeStructure from './content/code-structure.mdx'
 import HowItWorks from './content/how-it-works.mdx'
@@ -33,6 +34,7 @@ export const pages = [
     sections: ['Install CheatingKit', 'Set up local sessions', 'Enable the per-message gate', 'Inspect your history', 'Keep ck current'],
     Content: GettingStarted,
   },
+  { slug: 'scan', title: 'Security scan', description: 'Check a repository you own for security problems before release.', sections: ['What it checks', 'Reading the report', 'Use it in CI', 'What stays on your machine'], Content: Scan },
   { slug: 'releases', title: 'Releases and installation', description: 'Install ck from the website and choose stable, nightly, or pinned versions.', sections: ['Install from the website', 'Choose a release', 'Update ck', 'How a version is published', 'Credentials for the proxy and gate'], Content: Releases },
   { slug: 'gate', title: 'The per-message gate', description: 'How a request is checked before it is forwarded to the provider.', sections: ['Where the gate sits', 'What the gate checks', 'Revisions', 'Records', 'Rollout', 'Limits'], Content: Gate },
   { slug: 'code-structure', title: 'Code structure', description: 'Capability ownership and naming conventions.', sections: ['Naming rules', 'Ownership', 'Keeping docs in sync'], Content: CodeStructure },

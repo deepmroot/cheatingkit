@@ -34,6 +34,7 @@ ck timeline
 
 | Command | Purpose |
 | --- | --- |
+| `ck scan [path]` | Check a repository you own for security problems before release. See the [scan guide](https://cheatingkit.com/docs/scan). |
 | `ck detect` | Show which supported local session sources are present. |
 | `ck ingest` | Import new conversations into the local index. |
 | `ck index` | Import new conversations and update the local semantic search index. |

@@ -29,6 +29,7 @@ const manifest = {
     '@huggingface/transformers': source.dependencies['@huggingface/transformers'],
     '@modelcontextprotocol/sdk': source.dependencies['@modelcontextprotocol/sdk'],
     effect: source.dependencies.effect,
+    'ts-morph': source.dependencies['ts-morph'],
     yaml: source.dependencies.yaml,
   },
 }

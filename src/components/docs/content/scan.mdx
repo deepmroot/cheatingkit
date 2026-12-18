@@ -1,0 +1,42 @@
+# Security scan
+
+`ck scan [path]` checks a repository you own before you release it and prints one report, worst problems first. It reads local files only. It does not scan live sites, test other people's systems, or write attack code.
+
+```sh
+ck scan
+ck scan ../my-project --online
+ck scan --json --fail-on high --require code,secretHistory
+```
+
+## What it checks
+
+| Check | Looks for | Needs |
+| --- | --- | --- |
+| `code` | Changing text that reaches a shell, path checks that miss Windows drives, keys sent to a URL from a response, outside text in agent instructions | Nothing |
+| `secrets` | Well-known key formats in current files | Nothing |
+| `secretHistory` | Secrets anywhere in git history | gitleaks |
+| `workflows` | Unpinned actions, broad permissions, and outside text in GitHub Actions scripts | Nothing |
+| `release` | `.env` files, personal email addresses, home-folder paths, and a missing `SECURITY.md` | Nothing |
+| `bandit` | Risky Python | bandit |
+| `semgrep` | Risky JavaScript, TypeScript, Python, and workflows | semgrep, `--online` |
+| `jsDependencies` | Known holes in `bun.lock` and `package-lock.json` | Bun or npm, `--online` |
+| `pythonDependencies` | Known holes in exact versions in `requirements.txt` files | pip-audit, `--online` |
+| `rustDependencies` | Known holes in `Cargo.lock` | cargo-audit, `--online` |
+
+## Reading the report
+
+Each finding has a severity, a file and line, why it matters, and a fix. **Confirmed** means the risky pattern is there. It does not mean someone has proved it can be attacked. **Suspected** means a person needs to look. Secret values are never printed.
+
+A check that could not run is listed as skipped or failed, and one that covered only part of the project as partly ran. The report never calls those clean. No findings means the checks that ran found nothing; it does not prove the project is safe.
+
+The terminal shows three low findings for each rule. `--json` contains all of them.
+
+## Use it in CI
+
+`--fail-on low`, `medium`, or `high` exits with 1 when there is a finding at that level or above, whether confirmed or suspected. `--require` takes check names and exits with 2 when one of them did not fully run. A scan error also exits with 2. Without these options, findings do not change the exit code. Fetch the full git history in CI, because `secretHistory` only partly runs on a shallow clone.
+
+## What stays on your machine
+
+Without `--online`, the scan makes no network requests. With it, dependency audits send package names and versions to the audit services, and semgrep downloads its rules with metrics turned off. Your source code is not uploaded.
+
+The scan does not install tools, change your project, or run its scripts. Tools start without a shell, and a tool found inside the scanned project is never used. The project's own gitleaks, bandit, and inline ignore settings are not followed, so a project cannot hide findings from those tools. A `.semgrepignore` can still hide files from semgrep, and the report says when one is present.

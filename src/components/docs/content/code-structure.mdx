@@ -1,6 +1,6 @@
 # Code structure
 
-CheatingKit groups CLI code by the capability that owns it. `src/cli/index.ts` dispatches commands; behavior belongs in `config/`, `harnesses/`, `models/`, `search/`, `storage/`, `mcp/`, `updates/`, `context/`, and `proxy/`. A capability keeps its own `constants`, `types`, `helpers`, and tests beside the code that uses them. Shared code moves out only when two capabilities have the same contract.
+CheatingKit groups CLI code by the capability that owns it. `src/cli/index.ts` dispatches commands; behavior belongs in `config/`, `harnesses/`, `models/`, `search/`, `storage/`, `mcp/`, `updates/`, `context/`, `scan/`, and `proxy/`. A capability keeps its own `constants`, `types`, `helpers`, and tests beside the code that uses them. Shared code moves out only when two capabilities have the same contract.
 
 ## Naming rules
 
@@ -9,6 +9,8 @@ Directories and file names use camelCase when they contain multiple words, such 
 ## Ownership
 
 The model manifest lives in `models/constants.js`; download verification lives in `models/helpers/verify.js`. Session detection and ingestion live in `harnesses/`. Search indexing and retrieval live in `search/`; the shared context pack used by hooks and the gate lives in `context/client.js`. SQLite schema and connection management live in `storage/`. MCP exposes these capabilities through `mcp/server.js` rather than implementing a second index.
+
+The security scan lives in `scan/`. `client.js` runs the checks and sets the exit code; `code.js` and `python.js` hold CheatingKit's own code rules; `external.js` reads other scanners; and `tools.js` is the only place that starts a program.
 
 The local provider proxy lives in `proxy/`. `server.js` owns the loopback listener and credential modes; `client.js` owns setup, start, stop, and status; `attempts.js` records each request and its observed outcome; `analysis.js` holds the optional separate analysis model; and `gate.js` holds the [per-message gate](/docs/gate) with its scope, validation, and revision stages. Gate decisions are stored in `proxyGateDecisions` and linked to the attempt record. Analysis credentials and task-provider credentials stay separate, and native relay credentials are preserved by default.
 

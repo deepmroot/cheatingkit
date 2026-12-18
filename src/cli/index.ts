@@ -24,12 +24,17 @@ async function updateNotice(config) {
 
 const run = Effect.gen(function* () {
   if (command === 'help' || command === '--help') {
-    console.log('ck setup | detect | ingest | index | context --prompt TEXT | hooks install|remove | proxy setup [claude|hermes]|start|status|stop|run codex|claude|hermes -- [args]|startup install|status|remove|attempts [request ID] [--limit N] [--prompt TEXT]|install codex|claude|hermes|remove codex|claude|hermes|analysis setup|status|last|off | mcp | label | sessions | timeline | areas | leadups | version | updates | update [--track stable|nightly] [--apply]')
+    console.log('ck setup | scan [path] [--online] [--json] [--fail-on low|medium|high] [--require CHECKS] | detect | ingest | index | context --prompt TEXT | hooks install|remove | proxy setup [claude|hermes]|start|status|stop|run codex|claude|hermes -- [args]|startup install|status|remove|attempts [request ID] [--limit N] [--prompt TEXT]|install codex|claude|hermes|remove codex|claude|hermes|analysis setup|status|last|off | mcp | label | sessions | timeline | areas | leadups | version | updates | update [--track stable|nightly] [--apply]')
     return
   }
   if (command === 'version' || command === '--version' || command === '-v') {
     const { version, build, commit } = installedVersion()
     console.log(build ? `ck ${version} (build ${build}, ${commit})` : `ck ${version} (development checkout)`)
+    return
+  }
+  if (command === 'scan') {
+    const { runScanCommand } = yield* Effect.promise(() => import('./scan/client.js'))
+    yield* Effect.promise(() => runScanCommand(process.argv.slice(3)))
     return
   }
   if (command === 'setup') {
