@@ -30,7 +30,7 @@ const overview = readFileSync(resolve(contentRoot, 'models.mdx'), 'utf8')
 
 for (const model of models) {
   const total = model.files.reduce((sum, file) => sum + file.size, 0)
-  const row = overview.split('\n').find((line) => line.startsWith('| ') && line.includes(`](/docs/models/${model.key})`))
+  const row = overview.split('\n').find((line) => line.startsWith('| ') && line.includes(`](/docs/models/${model.key}/)`))
   if (!row || !row.includes(`| ${total.toLocaleString('en-US')} bytes |`)) {
     problems.push(`Model overview needs the ${model.key} route and ${total.toLocaleString('en-US')} byte total`)
   }
