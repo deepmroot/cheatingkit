@@ -73,7 +73,7 @@ function mdxFiles(directory) {
 for (const file of mdxFiles(contentRoot)) {
   const source = readFileSync(file, 'utf8')
   for (const [, slug] of source.matchAll(/\]\(\/docs\/([a-z0-9/-]+)/g)) {
-    if (!slugs.has(slug)) problems.push(`Broken /docs/${slug} link in ${file}`)
+    if (!slugs.has(slug.replace(/\/$/, ''))) problems.push(`Broken /docs/${slug} link in ${file}`)
   }
 }
 
