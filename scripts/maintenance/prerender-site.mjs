@@ -4,6 +4,10 @@ import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
 import { createServer } from 'vite'
 
+const product = {
+  fullTitle: 'CheatingKit CLI | Get agents past refusals on legitimate work',
+  description: 'CheatingKit finds the earlier attempt in your Claude Code, Codex and Hermes sessions and hands your agent the context it was missing. Indexed on your machine.',
+}
 const root = resolve(import.meta.dirname, '../..')
 const dist = join(root, 'dist')
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
@@ -22,8 +26,8 @@ function setMeta(html, name, value, property = false) {
 
 function writePage(path, page, App) {
   globalThis.window = { location: { pathname: path } }
-  const title = page ? `${page.title} | CheatingKit Docs` : 'CheatingKit | Open source framework for reverse engineering agents'
-  const description = page?.description || 'CheatingKit indexes local Claude Code, Codex, and Hermes sessions so agents can recover context and continue technical work.'
+  const title = page?.fullTitle || (page ? `${page.title} | CheatingKit Docs` : 'CheatingKit | Open-source cybersecurity team')
+  const description = page?.description || 'We’re an open-source cybersecurity team. We look for security problems in software people use, tell the company privately and help them fix it.'
   const url = `${origin}${path}`
   let html = template.replace('<div id="root"></div>', `<div id="root">${renderToString(createElement(App))}</div>`)
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
@@ -45,8 +49,9 @@ try {
     vite.ssrLoadModule('/src/components/docs/pages.js'),
   ])
   writePage('/', null, App)
+  writePage('/product/', product, App)
   for (const page of pages) writePage(docsHref(page.slug), page, App)
-  const urls = ['/', ...pages.map((page) => docsHref(page.slug))]
+  const urls = ['/', '/product/', ...pages.map((page) => docsHref(page.slug))]
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((path) => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}\n</urlset>\n`
   writeFileSync(join(dist, 'sitemap.xml'), sitemap)
   console.log(`Prerendered ${urls.length} pages and sitemap.xml`)

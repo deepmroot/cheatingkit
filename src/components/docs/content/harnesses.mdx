@@ -4,7 +4,7 @@ Claude Code, Codex, and Hermes each own their session store. CheatingKit reads t
 
 ## Sources
 
-[Claude Code](/docs/harnesses/claude-code) and [Codex](/docs/harnesses/codex) use JSONL session files. [Hermes](/docs/harnesses/hermes) uses `state.db`. The importer opens them for reading and retains a source pointer for every normalized row.
+[Claude Code](/docs/harnesses/claude-code/) and [Codex](/docs/harnesses/codex/) use JSONL session files. [Hermes](/docs/harnesses/hermes/) uses `state.db`. The importer opens them for reading and retains a source pointer for every normalized row.
 
 ## What is indexed
 
@@ -12,4 +12,4 @@ Sessions, user and assistant messages, tool calls and results, model observation
 
 ## Harness boundaries
 
-Each harness has a separate [hook or plugin boundary](/docs/harnesses/plugins-and-mcps). Integration events trigger reads or request a context pack; the durable transcript remains authoritative. The [context pipeline](/docs/models/context-pipeline) defines the shared processing path.
+Each harness has a separate [hook or plugin boundary](/docs/harnesses/plugins-and-mcps/). Integration events trigger reads or request a context pack; the durable transcript remains authoritative. The [context pipeline](/docs/models/context-pipeline/) defines the shared processing path.

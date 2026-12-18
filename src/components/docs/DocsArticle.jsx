@@ -11,7 +11,7 @@ export default function DocsArticle({ page, index }) {
     return (
       <article className="docs-article">
         <h1>Page not found</h1>
-        <p>This docs page does not exist. <a href="/docs">Go to the introduction</a>.</p>
+        <p>This docs page does not exist. <a href="/docs/">Go to the introduction</a>.</p>
       </article>
     )
   }

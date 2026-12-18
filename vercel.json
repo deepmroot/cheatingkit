@@ -1,6 +1,7 @@
 {
   "rewrites": [
-    { "source": "/docs", "destination": "/index.html" },
-    { "source": "/docs/:path*", "destination": "/index.html" }
+    { "source": "/product", "destination": "/product/index.html" },
+    { "source": "/docs", "destination": "/docs/index.html" },
+    { "source": "/docs/:path*", "destination": "/docs/index.html" }
   ]
 }

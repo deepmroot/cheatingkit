@@ -27,4 +27,4 @@ The model ID is `Xenova/all-MiniLM-L6-v2`; the revision is `751bff37182d3f1213fa
 | `tokenizer_config.json` | 366 | Git blob SHA-1 `37fca74771bc76a8e01178ce3a6055a0995f8093` |
 | `onnx/model_quantized.onnx` | 22,972,370 | SHA-256 `afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1` |
 
-The model cache lives outside the CLI package. Each vector index generation records this revision and its dimensions. A changed revision or dimension triggers a rebuild from SQLite messages. The current CheatingKit CLI already pins this model for topic labeling; the [search pass](/docs/models/context-pipeline) uses the same pin for the unified conversation index.
+The model cache lives outside the CLI package. Each vector index generation records this revision and its dimensions. A changed revision or dimension triggers a rebuild from SQLite messages. The current CheatingKit CLI already pins this model for topic labeling; the [search pass](/docs/models/context-pipeline/) uses the same pin for the unified conversation index.

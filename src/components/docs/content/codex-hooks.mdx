@@ -4,8 +4,8 @@ Codex session files are the durable source of messages and tool calls. CheatingK
 
 ## Event flow
 
-A prompt or session event identifies the current session and workspace. CheatingKit imports completed source rows, searches earlier user goals with [MiniLM and GLiNER](/docs/models), and returns a compact, cited context pack. Tool events request another incremental read; a call ID connects a call with its output. Hook retries cannot create a second message because source IDs deduplicate the import.
+A prompt or session event identifies the current session and workspace. CheatingKit imports completed source rows, searches earlier user goals with [MiniLM and GLiNER](/docs/models/), and returns a compact, cited context pack. Tool events request another incremental read; a call ID connects a call with its output. Hook retries cannot create a second message because source IDs deduplicate the import.
 
 ## Installation
 
-`ck setup` or `ck hooks install` adds CheatingKit's `UserPromptSubmit` entry to `~/.codex/hooks.json` while preserving other entries. `ck hooks remove` removes its own entry. Codex can ask the user to trust a newly installed hook. The hook returns `additionalContext` beside the unchanged prompt and does not enforce the [per-message gate](/docs/gate); enforcement requires the local proxy. [Getting started](/docs/getting-started) shows the installed commands.
+`ck setup` or `ck hooks install` adds CheatingKit's `UserPromptSubmit` entry to `~/.codex/hooks.json` while preserving other entries. `ck hooks remove` removes its own entry. Codex can ask the user to trust a newly installed hook. The hook returns `additionalContext` beside the unchanged prompt and does not enforce the [per-message gate](/docs/gate/); enforcement requires the local proxy. [Getting started](/docs/getting-started/) shows the installed commands.

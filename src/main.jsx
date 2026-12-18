@@ -1,8 +1,6 @@
 import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
-import './mobile.css'
-import './cta.css'
 import App from './App.jsx'
 
 const root = document.getElementById('root')

@@ -10,11 +10,11 @@ Claude Code also has a concrete model-switch case: Anthropic says its cybersecur
 
 ## What CheatingKit does
 
-CheatingKit imports durable sessions, messages, tool calls, and known model changes into a local SQLite corpus. It links each observed warning, refusal, fallback, or unfinished task to the preceding request and its source IDs. [MiniLM](/docs/models/minilm) and keyword search retrieve similar wording and concepts across sessions; [GLiNER 2.5](/docs/models/gliner) is the planned structured extraction layer for goals, targets, and constraints. Results include both attempts that progressed and attempts that stalled, so similarity alone is never treated as evidence that a request succeeded.
+CheatingKit imports durable sessions, messages, tool calls, and known model changes into a local SQLite corpus. It links each observed warning, refusal, fallback, or unfinished task to the preceding request and its source IDs. [MiniLM](/docs/models/minilm/) and keyword search retrieve similar wording and concepts across sessions; [GLiNER 2.5](/docs/models/gliner/) is the planned structured extraction layer for goals, targets, and constraints. Results include both attempts that progressed and attempts that stalled, so similarity alone is never treated as evidence that a request succeeded.
 
 At a supported pre-call hook, CheatingKit searches that corpus for the current request, follows later user corrections, and prepares a bounded context pack. It can show the user's stated goal, relevant prior wording, observed outcomes, and uncertainty with links to source messages. The harness receives that context alongside the user's request. This helps the next model understand the actual task and what was already tried; a warning prediction is a local estimate based on past observations, not a guarantee about a provider's decision.
 
-When a harness routes through the local proxy, the same corpus feeds the [per-message gate](/docs/gate). The gate checks scope and authorization before a request is forwarded, independently validates that proposed wording preserves every goal and constraint, and returns allow, block, or needs clarification. Hooks deliver context; the gate makes the pre-send decision. Neither predicts or optimizes for a provider's decision.
+When a harness routes through the local proxy, the same corpus feeds the [per-message gate](/docs/gate/). The gate checks scope and authorization before a request is forwarded, independently validates that proposed wording preserves every goal and constraint, and returns allow, block, or needs clarification. Hooks deliver context; the gate makes the pre-send decision. Neither predicts or optimizes for a provider's decision.
 
 ## Research basis
 
@@ -23,4 +23,4 @@ When a harness routes through the local proxy, the same corpus feeds the [per-me
 - [Learning Contextual Retrieval for Robust Conversational Search](https://arxiv.org/abs/2509.19700) studies retrieval that accounts for intent across conversation turns.
 - [Beyond Over-Refusal](https://arxiv.org/abs/2510.08158) examines false refusals in single-turn and multi-turn scenarios, including the effect of phrasing on safe requests.
 
-These papers motivate measuring prompt sensitivity and retrieving the full task context. They do not establish that any particular CheatingKit prompt will avoid a warning or that a model switch was caused by one phrase. [How it works](/docs/how-it-works) describes the data flow; [Getting started](/docs/getting-started) shows how to install and use the published CLI.
+These papers motivate measuring prompt sensitivity and retrieving the full task context. They do not establish that any particular CheatingKit prompt will avoid a warning or that a model switch was caused by one phrase. [How it works](/docs/how-it-works/) describes the data flow; [Getting started](/docs/getting-started/) shows how to install and use the published CLI.

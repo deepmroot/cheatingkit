@@ -26,10 +26,6 @@ function DocsNav({ currentSlug }) {
 export default function DocsSidebar({ currentSlug, currentTitle }) {
   return (
     <aside className="docs-sidebar" aria-label="Documentation navigation">
-      <div className="docs-lockup">
-        <a href="/" className="docs-logo" aria-label="CheatingKit home">C</a>
-        <a href="/docs" className="docs-lockup-title">Docs</a>
-      </div>
       <div className="docs-desktop-nav"><DocsNav currentSlug={currentSlug} /></div>
       <details className="docs-mobile-nav">
         <summary>{currentTitle || 'Docs'}<span aria-hidden="true">⌄</span></summary>

@@ -59,7 +59,7 @@ export const pages = [
 ]
 
 export function docsHref(slug) {
-  return slug ? `/docs/${slug}` : '/docs'
+  return slug ? `/docs/${slug}/` : '/docs/'
 }
 
 export function headingId(value) {

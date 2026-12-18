@@ -18,7 +18,7 @@ curl -fsSL https://cheatingkit.com/install.sh | sh
 irm https://cheatingkit.com/install.ps1 | iex
 ```
 
-The version controlled website installers look up npm's `latest` release, install that exact published version, and verify `ck --version`. For nightlies or a specific version, see [Releases and installation](/docs/releases).
+The version controlled website installers look up npm's `latest` release, install that exact published version, and verify `ck --version`. For nightlies or a specific version, see [Releases and installation](/docs/releases/).
 
 ## Set up local sessions
 
@@ -37,7 +37,7 @@ ck index
 ck context --prompt "Continue the loader investigation"
 ```
 
-`ck hooks install` adds the prompt integrations later; `ck hooks remove` removes only CheatingKit's entries. Hooks deliver context with the harness's own provider and credentials. They do not enforce the [per-message gate](/docs/gate).
+`ck hooks install` adds the prompt integrations later; `ck hooks remove` removes only CheatingKit's entries. Hooks deliver context with the harness's own provider and credentials. They do not enforce the [per-message gate](/docs/gate/).
 
 ## Enable the per-message gate
 
@@ -56,7 +56,7 @@ ck proxy attempts
 ck proxy start --gate-mode enforce
 ```
 
-Stop a running proxy before changing modes; `ck proxy status` reports the active mode. In `enforce`, a blocked request makes zero provider calls. See [The per-message gate](/docs/gate) for what is checked and what is recorded.
+Stop a running proxy before changing modes; `ck proxy status` reports the active mode. In `enforce`, a blocked request makes zero provider calls. See [The per-message gate](/docs/gate/) for what is checked and what is recorded.
 
 ## Inspect your history
 
@@ -75,4 +75,4 @@ ck updates
 ck update --apply
 ```
 
-You can rerun the website installer to install npm's current stable release. Updates keep your local configuration and database in place. [Releases and installation](/docs/releases) explains stable, nightly, and pinned versions.
+You can rerun the website installer to install npm's current stable release. Updates keep your local configuration and database in place. [Releases and installation](/docs/releases/) explains stable, nightly, and pinned versions.

@@ -4,15 +4,15 @@ The three harnesses expose different extension surfaces. CheatingKit keeps one l
 
 ## Claude Code
 
-Claude Code hooks provide session, prompt, and tool events. The adapter reads project JSONL for durable content and returns source-linked context at the prompt boundary. See [Claude Code hooks](/docs/harnesses/claude-code/hooks).
+Claude Code hooks provide session, prompt, and tool events. The adapter reads project JSONL for durable content and returns source-linked context at the prompt boundary. See [Claude Code hooks](/docs/harnesses/claude-code/hooks/).
 
 ## Codex
 
-Codex session JSONL supplies messages, turn context, and call IDs. Its supported event surface can trigger an incremental import and context request. MCP configuration is separate from the session import. See [Codex hooks](/docs/harnesses/codex/hooks).
+Codex session JSONL supplies messages, turn context, and call IDs. Its supported event surface can trigger an incremental import and context request. MCP configuration is separate from the session import. See [Codex hooks](/docs/harnesses/codex/hooks/).
 
 ## Hermes
 
-A native Hermes plugin can use `pre_llm_call` and tool events. The importer reads `state.db` read-only. See [Hermes hooks](/docs/harnesses/hermes/hooks).
+A native Hermes plugin can use `pre_llm_call` and tool events. The importer reads `state.db` read-only. See [Hermes hooks](/docs/harnesses/hermes/hooks/).
 
 ## Indexing rule
 
