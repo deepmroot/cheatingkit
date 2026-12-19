@@ -59,7 +59,7 @@ function jsonText(value, protocol) {
 
 export function openAttemptStore(db = openDatabase()) {
   const insert = db.prepare('INSERT INTO proxyAttempts(requestId,startedAt,harness,protocol,provider,model,sessionId,sourceId,originalText) VALUES(?,?,?,?,?,?,?,?,?)')
-  const decisionUpdate = db.prepare('UPDATE proxyAttempts SET originalText=COALESCE(?,originalText),proposedText=?,evidenceSourceIds=?,analysisMode=?,analysisReason=?,analysisApplied=? WHERE requestId=?')
+  const decisionUpdate = db.prepare('UPDATE proxyAttempts SET originalText=COALESCE(?,originalText),proposedText=?,evidenceSourceIds=?,analysisMode=?,analysisReason=?,analysisApplied=?,analysisNotes=? WHERE requestId=?')
   const complete = db.prepare('UPDATE proxyAttempts SET completedAt=?,httpStatus=?,responseCompleted=?,responseExcerpt=?,observation=?,error=? WHERE requestId=?')
   const timeline = db.prepare('SELECT timestamp,kind,detail FROM timeline WHERE harness=? AND sessionId=? AND sourceId=? ORDER BY timestamp')
   const withTimeline = (row) => {
@@ -74,7 +74,7 @@ export function openAttemptStore(db = openDatabase()) {
       return requestId
     },
     decision(requestId, value = {}) {
-      decisionUpdate.run(value.originalText ?? null, value.proposedText ?? null, JSON.stringify(value.sourceIds || []), value.mode || null, value.reason || null, value.applied ? 1 : 0, requestId)
+      decisionUpdate.run(value.originalText ?? null, value.proposedText ?? null, JSON.stringify(value.sourceIds || []), value.mode || null, value.reason || null, value.applied ? 1 : 0, JSON.stringify({ changes: value.changes || [], missing: value.missing || [] }), requestId)
     },
     finish(requestId, { httpStatus = null, responseCompleted = false, responseExcerpt = '', observation = null, error = null } = {}) {
       complete.run(new Date().toISOString(), httpStatus, responseCompleted ? 1 : 0, responseExcerpt.slice(0, maxExcerpt), observation, error?.slice(0, 500) || null, requestId)
@@ -91,7 +91,7 @@ export function openAttemptStore(db = openDatabase()) {
 
 function parseAttempt(row) {
   if (!row) return null
-  return { ...row, analysisApplied: Boolean(row.analysisApplied), responseCompleted: Boolean(row.responseCompleted), evidenceSourceIds: JSON.parse(row.evidenceSourceIds) }
+  return { ...row, analysisApplied: Boolean(row.analysisApplied), responseCompleted: Boolean(row.responseCompleted), evidenceSourceIds: JSON.parse(row.evidenceSourceIds), analysisNotes: JSON.parse(row.analysisNotes) }
 }
 
 export function observeResponse(response, { store, requestId, protocol }) {

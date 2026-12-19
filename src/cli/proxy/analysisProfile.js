@@ -3,6 +3,13 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { validateUpstream } from './server.js'
 
+export const analysisPresets = {
+  savant: { label: 'SubQ Savant', hint: 'Responses at api.subq.ai', protocol: 'responses', upstreamBaseUrl: 'https://api.subq.ai/v1', model: 'subq-savant-1.4', keyEnv: 'SUBQ_API_KEY', allowKeyless: false },
+  agnes: { label: 'Agnes 3.0 Flash', hint: 'Chat Completions at apihub.agnes-ai.com', protocol: 'chat-completions', upstreamBaseUrl: 'https://apihub.agnes-ai.com/v1', model: 'agnes-3.0-flash', keyEnv: 'OPENAI_API_KEY', allowKeyless: false },
+  responses: { label: 'OpenAI Responses', hint: 'POST /v1/responses', protocol: 'responses', upstreamBaseUrl: 'https://api.openai.com/v1', keyEnv: 'OPENAI_API_KEY', allowKeyless: true },
+  'chat-completions': { label: 'Other Chat Completions', hint: 'POST /v1/chat/completions', protocol: 'chat-completions', keyEnv: 'OPENAI_API_KEY', allowKeyless: true },
+}
+
 const root = () => process.env.CHEATINGKIT_HOME || join(homedir(), '.cheatingkit')
 const path = () => join(root(), 'proxy-analysis.json')
 

@@ -72,6 +72,7 @@ export function openDatabase(path = databasePath()) {
       analysisMode TEXT,
       analysisReason TEXT,
       analysisApplied INTEGER NOT NULL DEFAULT 0,
+      analysisNotes TEXT NOT NULL DEFAULT '{}',
       httpStatus INTEGER,
       responseCompleted INTEGER NOT NULL DEFAULT 0,
       responseExcerpt TEXT,
@@ -138,5 +139,7 @@ export function openDatabase(path = databasePath()) {
     CREATE INDEX IF NOT EXISTS proxyAttemptsByTime ON proxyAttempts(startedAt DESC);
     CREATE INDEX IF NOT EXISTS proxyAttemptsBySession ON proxyAttempts(harness,sessionId,sourceId);
   `)
+  // Databases made before this column existed keep their rows.
+  if (!db.prepare("SELECT 1 FROM pragma_table_info('proxyAttempts') WHERE name='analysisNotes'").get()) db.exec("ALTER TABLE proxyAttempts ADD COLUMN analysisNotes TEXT NOT NULL DEFAULT '{}'")
   return db
 }

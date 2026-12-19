@@ -8,7 +8,7 @@ function plain(raw) {
   return ''
 }
 
-function userText(raw) {
+export function userText(raw) {
   if (!raw) return ''
   let value
   try { value = JSON.parse(raw) } catch { value = raw }
@@ -33,7 +33,7 @@ export async function buildContextPack(db, prompt, options = {}) {
     if (seenCandidates.has(key)) continue
     seenCandidates.add(key)
     const row = lookup.get(hit.harness, hit.sessionId, id)
-    if (row && (!options.cwd || !row.cwd || row.cwd === options.cwd)) {
+    if (row && (!options.cwd || row.cwd === options.cwd || (!row.cwd && !options.sameProjectOnly))) {
       const text = userText(row.body)
       if (text && !(row.harness === options.harness && row.sessionId === options.sessionId && text === prompt)) matches.push({ ...row, text, score: hit.score })
     }

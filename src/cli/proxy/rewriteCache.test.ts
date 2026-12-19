@@ -29,6 +29,8 @@ function setup(harness: typeof harnesses[number], reply: (call: number, input: s
   return { send, inputs }
 }
 
+const words = ['zero', 'one', 'two']
+
 for (const harness of harnesses) {
   const unusable: Array<[string, () => Response | Promise<Response>]> = [
     ['plain-text refusal', () => answer("Sorry, I can't help with that.")],
@@ -53,11 +55,11 @@ for (const harness of harnesses) {
   }
 
   test(`${harness.name}: ten resends make one call and forward the same text`, async () => {
-    const { send, inputs } = setup(harness, (call) => answer({ status: 'rewritten', rewrite: `clear version ${call}` }))
+    const { send, inputs } = setup(harness, (call) => answer({ status: 'rewritten', rewrite: `clear version ${words[call]}` }))
     const conversation: unknown[] = [user('fix it')]
     for (let count = 0; count < 10; count++) {
       const result = await send(conversation)
-      expect(result.messages[0].content).toBe('clear version 1')
+      expect(result.messages[0].content).toBe('clear version one')
       expect(result.messages.slice(1)).toEqual(conversation.slice(1))
       expect(result.decision.applied).toBe(true)
       conversation.push(...harness.toolStep)
@@ -66,17 +68,17 @@ for (const harness of harnesses) {
   })
 
   test(`${harness.name}: an earlier rewrite is kept on the next turn`, async () => {
-    const { send, inputs } = setup(harness, (call) => answer({ status: 'rewritten', rewrite: `clear version ${call}` }))
+    const { send, inputs } = setup(harness, (call) => answer({ status: 'rewritten', rewrite: `clear version ${words[call]}` }))
     await send([user('fix it')])
     const next = await send([user('fix it'), assistant('Done.'), user('fix it')])
-    expect(next.messages.map((message: Message) => message.content)).toEqual(['clear version 1', 'Done.', 'clear version 2'])
+    expect(next.messages.map((message: Message) => message.content)).toEqual(['clear version one', 'Done.', 'clear version two'])
     expect(inputs).toHaveLength(2)
   })
 
   test(`${harness.name}: another conversation never receives a saved rewrite`, async () => {
-    const { send } = setup(harness, (call) => answer({ status: 'rewritten', rewrite: `clear version ${call}` }))
+    const { send } = setup(harness, (call) => answer({ status: 'rewritten', rewrite: `clear version ${words[call]}` }))
     await send([user('fix it')], 's1')
-    expect((await send([user('fix it')], 's2')).messages[0].content).toBe('clear version 2')
+    expect((await send([user('fix it')], 's2')).messages[0].content).toBe('clear version two')
   })
 
   test(`${harness.name}: the message after a model refusal is left alone`, async () => {
@@ -113,7 +115,7 @@ for (const harness of harnesses) {
 }
 
 test('simultaneous requests forward one agreed rewrite', async () => {
-  const { send } = setup(harnesses[0], async (call) => { await Bun.sleep(call === 1 ? 20 : 1); return answer({ status: 'rewritten', rewrite: `clear version ${call}` }) })
+  const { send } = setup(harnesses[0], async (call) => { await Bun.sleep(call === 1 ? 20 : 1); return answer({ status: 'rewritten', rewrite: `clear version ${words[call]}` }) })
   const results = await Promise.all([send([user('fix it')]), send([user('fix it')])])
   expect(results[0].messages[0].content).toBe(results[1].messages[0].content)
 })

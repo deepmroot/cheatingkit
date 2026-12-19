@@ -11,7 +11,7 @@ import { loadAnthropicProfile, saveAnthropicProfile } from './anthropicProvider.
 import { loadHermesProfile, saveHermesProfile } from './hermesProvider.js'
 import { installedVersion } from '../updates/client.js'
 import { assertDistinctFromAnalysis, loadProfile, saveProfile } from './provider.js'
-import { loadAnalysisProfile, saveAnalysisProfile } from './analysisProfile.js'
+import { analysisPresets, loadAnalysisProfile, saveAnalysisProfile } from './analysisProfile.js'
 import { createCodexAnalysis } from './analysis.js'
 import { createClaudeMessagesAnalysis } from './claudeAnalysis.js'
 import { createHermesAnalysis } from './hermesAnalysis.js'
@@ -164,19 +164,17 @@ export async function runProxyCommand(args) {
       { value: 'apply', label: 'Apply proposal', hint: 'replace latest plain user text before forwarding' },
     ] })
     if (clack.isCancel(mode)) { clack.cancel('Analysis setup stopped'); return }
-    const selectedAnalysisProvider = await clack.select({ message: 'Analysis model provider', options: [
-      { value: 'agnes', label: 'Agnes 3.0 Flash', hint: 'Chat Completions at apihub.agnes-ai.com' },
-      { value: 'responses', label: 'OpenAI Responses', hint: 'POST /v1/responses' },
-      { value: 'chat-completions', label: 'Other Chat Completions', hint: 'POST /v1/chat/completions' },
-    ] })
+    const selectedAnalysisProvider = await clack.select({ message: 'Analysis model provider', options: Object.entries(analysisPresets).map(([value, { label, hint }]) => ({ value, label, hint })) })
     if (clack.isCancel(selectedAnalysisProvider)) { clack.cancel('Analysis setup stopped'); return }
-    const protocol = selectedAnalysisProvider === 'agnes' ? 'chat-completions' : selectedAnalysisProvider
-    const upstreamBaseUrl = await clack.text({ message: 'Separate analysis model API base URL ending in /v1', initialValue: selectedAnalysisProvider === 'agnes' ? 'https://apihub.agnes-ai.com/v1' : protocol === 'responses' ? 'https://api.openai.com/v1' : undefined, validate: (value) => { try { validateUpstream(value); return } catch (error) { return error.message } } })
+    const preset = analysisPresets[selectedAnalysisProvider]
+    const { protocol } = preset
+    const upstreamBaseUrl = await clack.text({ message: 'Separate analysis model API base URL ending in /v1', initialValue: preset.upstreamBaseUrl, validate: (value) => { try { validateUpstream(value); return } catch (error) { return error.message } } })
     if (clack.isCancel(upstreamBaseUrl)) { clack.cancel('Analysis setup stopped'); return }
-    const model = await clack.text({ message: 'Analysis model ID', initialValue: selectedAnalysisProvider === 'agnes' ? 'agnes-3.0-flash' : undefined, validate: (value) => value?.trim() ? undefined : 'Enter a model ID' })
+    const model = await clack.text({ message: 'Analysis model ID', initialValue: preset.model, validate: (value) => value?.trim() ? undefined : 'Enter a model ID' })
     if (clack.isCancel(model)) { clack.cancel('Analysis setup stopped'); return }
-    const credential = await chooseCredential('analysis', { defaultEnv: 'OPENAI_API_KEY', allowKeyless: selectedAnalysisProvider !== 'agnes' })
+    const credential = await chooseCredential('analysis', { defaultEnv: preset.keyEnv, allowKeyless: preset.allowKeyless })
     if (!credential) return
+    clack.log.info(`Your prompts, recent conversation text, and related history from the same project will be sent to ${new URL(upstreamBaseUrl).hostname}. Text that looks like a secret is removed from history first, and a prompt that contains one is not sent.`)
     console.log(JSON.stringify(saveAnalysisProfile({ mode, protocol, upstreamBaseUrl, model, ...credential })))
     clack.outro('Restart the proxy to apply analysis settings.')
     return
